@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+*.zip
+aria_pro.py
+chiave_privata.txt
+genera_licenza.py
+licenze_emesse.jsonl
