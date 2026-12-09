@@ -1,0 +1,52 @@
+A.R.I.A. - Advanced Responsive Intelligence Assistant          versione 1.0
+=============================================================================
+Assistente vocale con interfaccia olografica per Windows, macOS e Linux.
+(c) ACODE - https://acode.it/aria
+
+INSTALLAZIONE VELOCE (consigliata)
+- Windows (PowerShell):      irm https://acode.it/aria/install.ps1 | iex
+- macOS / Linux (Terminale):  curl -fsSL https://acode.it/aria/install.sh | bash
+  Il programma di installazione controlla Python, scarica A.R.I.A., crea l'icona e la avvia.
+
+INSTALLAZIONE DA QUESTO ZIP
+1. Serve Python 3.9 o successivo (python.org). Su Windows spunta "Add python.exe to PATH".
+2. Serve un browser Chromium: Microsoft Edge o Google Chrome (su Linux: Google Chrome).
+3. Avvia:  Windows -> "Avvia ARIA.cmd"   macOS -> "Avvia ARIA.command"   Linux -> avvia-aria.sh
+   (macOS: la prima volta clic destro > Apri; se non parte: chmod +x "Avvia ARIA.command")
+4. Al primo avvio si apre la GUIDA: microfono e fotocamera, edizione/licenza, chiavi (Pro), profilo.
+   Quando il browser chiede il permesso per microfono e fotocamera, scegli "Consenti".
+
+EDIZIONI
+- FREE: standby, intro, plancia olografica, risveglio con "Aria" o doppio battito di mani,
+  comandi vocali (apri app, siti, file, cartelle; musica; volume; screenshot; blocco; spegnimento),
+  ora, meteo, notizie, timer, voce del sistema.
+- PRO (con licenza): voce naturale ElevenLabs, intelligenza artificiale Gemini, riconoscimento oggetti,
+  lettura e traduzione con la webcam, holodesk con le mani e i gesti, modalita' mouse, memoria,
+  promemoria e sveglie, briefing, risveglio quando ti siedi, piu' monitor (Windows), avvisi di sistema,
+  personalita'. La licenza si inserisce in Impostazioni > Licenza (o nella guida iniziale).
+
+COMANDI (di' "Aria" e poi il comando; subito dopo una risposta non serve ripeterlo)
+  apri YouTube / Spotify / la cartella Download   - chiudi Chrome   - cerca gatti su YouTube
+  che ore sono / che tempo fa domani / le notizie - timer di 5 minuti - volume al 30 - pausa - prossima
+  fai uno screenshot - blocca il computer - spegni il computer (chiede conferma) - dormi - chiudi Aria
+  PRO: cos'e' questo? - leggimi questo - traduci questo - attiva holodesk - attiva lo scanner
+       ricordami domani alle 9 di... - svegliami alle 7 - ricordati che... - briefing - parliamo
+  Tasti: Spazio = parla, H holodesk, S scansione, B briefing, D plancia, M mouse, Esc indietro.
+
+DOVE SONO I MIEI DATI
+  Impostazioni, chiavi, licenza, memoria e promemoria NON stanno in questa cartella:
+  Windows %APPDATA%\ARIA - macOS ~/Library/Application Support/ARIA - Linux ~/.config/aria
+  Cosi' gli aggiornamenti non cancellano nulla. Musica dell'intro: metti "intro.mp3" in quella cartella.
+
+PRIVACY
+  Tutto gira sul tuo computer (http://127.0.0.1:7777, non raggiungibile da altri dispositivi).
+  Il riconoscimento vocale usa il servizio del browser. Le immagini della webcam vanno a Google (Gemini)
+  solo quando chiedi una scansione (Pro). Le chiavi API restano solo nel tuo config.json.
+
+LIMITI NOTI
+  - macOS: la modalita' mouse richiede il permesso "Accessibilita'" (Impostazioni di sistema > Privacy).
+  - Linux: per la modalita' mouse serve "xdotool"; per i tasti multimediali "playerctl";
+    il riconoscimento vocale funziona con Google Chrome (non con Chromium).
+  - Firefox non supporta il riconoscimento vocale: usa Edge o Chrome.
+
+ASSISTENZA: https://acode.it/aria

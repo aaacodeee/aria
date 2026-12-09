@@ -1,0 +1,11 @@
+A.R.I.A. include componenti di terze parti, con le rispettive licenze:
+
+- MediaPipe Tasks Vision 0.10.14 e modelli (hand_landmarker, efficientdet_lite0, blaze_face_short_range)
+  (c) Google LLC - Apache License 2.0 - https://github.com/google-ai-edge/mediapipe
+  (solo nell'edizione Pro, cartella web/vendor)
+- Font Orbitron (c) The Orbitron Project Authors e Rajdhani (c) Indian Type Foundry
+  SIL Open Font License 1.1 - https://openfontlicense.org
+- Python Standard Library - Python Software Foundation License
+
+Servizi esterni usati su richiesta dell'utente: Open-Meteo (meteo, CC BY 4.0, https://open-meteo.com),
+Google News RSS (titoli delle notizie), ElevenLabs (voce, Pro), Google Gemini (AI, Pro).

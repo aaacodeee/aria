@@ -1,0 +1,17 @@
+A.R.I.A. - CONTRATTO DI LICENZA D'USO (EULA)                         (c) ACODE
+===============================================================================
+1. A.R.I.A. ("il Software") e' di proprieta' di ACODE. Il Software e' concesso in licenza, non venduto.
+2. EDIZIONE FREE: puoi installarla e usarla gratuitamente, per uso personale o professionale,
+   su un numero qualsiasi di tuoi computer. Puoi condividere il link ufficiale di download.
+3. EDIZIONE PRO: la licenza Pro e' personale e vale per una persona, su fino a 3 computer di sua proprieta'.
+   E' vietato condividere, pubblicare, rivendere o cedere la chiave di licenza, e aggirare o
+   rimuovere il controllo della licenza.
+4. E' vietato rivendere, ridistribuire o pubblicare il Software o versioni modificate senza il
+   permesso scritto di ACODE. I componenti di terze parti restano soggetti alle loro licenze
+   (vedi TERZE-PARTI.txt).
+5. Servizi esterni: le funzioni che usano ElevenLabs e Google Gemini richiedono chiavi personali
+   dell'utente e sono soggette ai termini e ai costi di quei servizi. ACODE non e' responsabile
+   per tali servizi.
+6. Il Software e' fornito "cosi' com'e'", senza garanzie. Nei limiti consentiti dalla legge, ACODE
+   non risponde di danni derivanti dall'uso. Le azioni sul computer (es. spegnimento) chiedono conferma.
+7. Restano salvi i diritti inderogabili del consumatore previsti dalla legge italiana ed europea.

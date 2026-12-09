@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A.R.I.A.</title>
+<link rel="icon" href="/icon.svg">
+<link rel="stylesheet" href="/vendor/fonts/fonts.css">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body class="mode-standby">
+<canvas id="fx"></canvas>
+<div class="scanlines"></div>
+
+<!-- ======== STANDBY ======== -->
+<section id="standby" class="screen">
+  <div class="sb-ring"><div class="sb-ring2"></div><div class="sb-core"><span></span></div></div>
+  <p class="sb-name">A.R.I.A.</p>
+  <p class="sb-hint">Batti le mani due volte o dì <b>«Aria»</b></p>
+  <p class="sb-sub">oppure premi <kbd>Spazio</kbd> · clic</p>
+  <p class="sb-status"><i class="dot"></i><span id="sbStatus">Standby · in ascolto</span></p>
+</section>
+
+<!-- ======== INTRO ======== -->
+<section id="intro" class="screen">
+  <div class="intro-grid"></div>
+  <div class="intro-reactor">
+    <svg viewBox="-200 -200 400 400" class="reactor big">
+      <circle class="r-glow" r="150"/>
+      <circle class="r-ring r1" r="180"/>
+      <circle class="r-ring r2" r="160"/>
+      <circle class="r-dash d1" r="140"/>
+      <circle class="r-dash d2" r="118"/>
+      <g class="r-seg"></g>
+      <circle class="r-ring r3" r="92"/>
+      <circle class="r-dash d3" r="74"/>
+      <circle class="r-core" r="48"/>
+    </svg>
+  </div>
+  <div class="intro-boot" id="introBoot"></div>
+  <h1 class="intro-title" aria-label="A.R.I.A."></h1>
+  <p class="intro-sub"></p>
+  <div class="intro-flash"></div>
+</section>
+
+<!-- ======== PLANCIA ======== -->
+<section id="dashboard" class="screen">
+  <div class="frame"><i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i><i class="ruler l"></i><i class="ruler r"></i><i class="notch"></i></div>
+  <header class="hud-top">
+    <div class="brand">A.R.I.A. <span class="ed-badge" id="edBadge">FREE</span><small>Advanced Responsive Intelligence Assistant · <span id="ver">1.0</span></small>
+      <div class="online"><i class="dot"></i><span id="onlineTxt">ONLINE</span><span class="badge" id="convoBadge" hidden>CONVERSAZIONE</span></div></div>
+    <div class="hud-clock"><span id="dClock">--:--</span><small id="dDate"></small></div>
+    <div class="hud-actions">
+      <button class="chip" data-act="holodesk" title="Holodesk (H)">◈ Holodesk</button>
+      <button class="chip" data-act="scan" title="Riconosci un oggetto (S)">◎ Scansiona</button>
+      <button class="chip" data-act="briefing" title="Briefing (B)">▤ Briefing</button>
+      <button class="chip ghost" data-act="settings" title="Impostazioni">⚙</button>
+      <button class="chip ghost" data-act="standby" title="Standby">⏻</button>
+    </div>
+  </header>
+
+  <aside class="hud-left">
+    <div class="panel-mini sys">
+      <h3>DIAGNOSTICA</h3>
+      <div class="gauges">
+        <div class="gauge" id="gCpu"><svg viewBox="0 0 100 100"><circle class="g-tick" r="46" cx="50" cy="50"/><circle class="g-bg" r="38" cx="50" cy="50"/><circle class="g-val" r="38" cx="50" cy="50"/></svg><b>--</b><span>CPU</span></div>
+        <div class="gauge" id="gRam"><svg viewBox="0 0 100 100"><circle class="g-tick" r="46" cx="50" cy="50"/><circle class="g-bg" r="38" cx="50" cy="50"/><circle class="g-val" r="38" cx="50" cy="50"/></svg><b>--</b><span>RAM</span></div>
+        <div class="gauge" id="gDisk"><svg viewBox="0 0 100 100"><circle class="g-tick" r="46" cx="50" cy="50"/><circle class="g-bg" r="38" cx="50" cy="50"/><circle class="g-val" r="38" cx="50" cy="50"/></svg><b>--</b><span>DISCO</span></div>
+      </div>
+      <canvas id="spark" width="300" height="70"></canvas>
+      <div class="spark-legend"><span class="cpu">— CPU</span><span class="ram">— RAM</span><span id="batTxt"></span></div>
+    </div>
+    <div class="panel-mini status-list">
+      <h3>STATO</h3>
+      <ul id="statusList">
+        <li id="stVoice"><i></i>Voce<b>—</b></li>
+        <li id="stAI"><i></i>Intelligenza<b>—</b></li>
+        <li id="stMic"><i></i>Microfono<b>—</b></li>
+        <li id="stCam"><i></i>Presenza<b>—</b></li>
+        <li id="stMem"><i></i>Memoria<b>—</b></li>
+      </ul>
+    </div>
+    <div class="ticker" id="ticker"></div>
+  </aside>
+
+  <div class="hud-center">
+    <svg viewBox="-220 -220 440 440" class="reactor" id="dashReactor">
+      <defs>
+        <radialGradient id="coreGrad"><stop offset="0" stop-color="#ffffff"/><stop offset=".35" stop-color="#bff8ff"/><stop offset="1" stop-color="#2fe4ff"/></radialGradient>
+        <path id="textRing" d="M 0,-196 a 196,196 0 1,1 -0.1,0"/>
+      </defs>
+      <circle class="r-glow" r="150"/>
+      <g class="r-ticks"></g>
+      <text class="r-text"><textPath href="#textRing">ADVANCED RESPONSIVE INTELLIGENCE ASSISTANT · A.R.I.A. · SISTEMI ONLINE · RETE NEURALE ATTIVA · </textPath></text>
+      <circle class="r-ring r1" r="180"/>
+      <path class="r-arc a1" d="M 0,-165 A 165,165 0 0,1 142.9,-82.5"/>
+      <path class="r-arc a2" d="M 0,165 A 165,165 0 0,1 -142.9,82.5"/>
+      <circle class="r-dash d1" r="140"/>
+      <circle class="r-dash d2" r="118"/>
+      <g class="r-seg"></g>
+      <circle class="r-ring r3" r="92"/>
+      <polygon class="r-hex" points="0,-70 60.6,-35 60.6,35 0,70 -60.6,35 -60.6,-35"/>
+      <circle class="r-dash d3" r="74"/>
+      <g class="r-core-g"><circle class="r-core" r="46"/></g>
+    </svg>
+    <div class="status" id="status">In ascolto</div>
+  </div>
+
+  <aside class="hud-right">
+    <div class="panel-mini" id="wxCard"><h3>METEO <span id="wxCity"></span></h3><div class="wx-now">--</div><div class="wx-days"></div></div>
+    <div class="panel-mini" id="remCard"><h3>PROMEMORIA</h3><ul id="remList"><li class="muted">Nessun promemoria</li></ul></div>
+    <div class="panel-mini log"><h3>REGISTRO</h3><ul id="log"></ul></div>
+  </aside>
+
+  <div class="setup-card" id="setupCard" hidden>
+    <b>CONFIGURAZIONE INCOMPLETA</b>
+    <p id="setupTxt"></p>
+    <button class="chip" data-act="setup">Configura ora</button>
+  </div>
+
+  <footer class="hud-bottom">
+    <canvas id="wave" width="1000" height="80"></canvas>
+    <div class="said"><span id="heard"></span><span id="reply"></span></div>
+    <form id="ask" autocomplete="off"><input id="askInput" placeholder="Scrivi un comando… (es. ricordami tra 10 minuti di chiamare Marco)"><button>Invia</button></form>
+  </footer>
+</section>
+
+<!-- ======== HOLODESK ======== -->
+<section id="holodesk" class="screen">
+  <video id="cam" playsinline muted></video>
+  <div class="holo-tint"></div>
+  <canvas id="scanLayer"></canvas>
+  <canvas id="skeleton"></canvas>
+  <div class="holo-top">
+    <span class="tag">HOLODESK</span>
+    <span class="tag dim" id="handInfo">Avvio fotocamera…</span>
+    <span class="tag scan-tag">SCANNER ATTIVO · pizzica un oggetto per analizzarlo</span>
+    <span class="tag dim" id="hClock"></span>
+    <span class="tag mouse-tag">MODALITÀ MOUSE · pugno chiuso 1 s per uscire</span>
+  </div>
+  <div id="panels"></div>
+  <div id="trash" class="trash">✕ <span>Rilascia qui per chiudere</span></div>
+  <nav class="dock" id="dock"></nav>
+  <div class="holo-say"><span id="hHeard"></span><span id="hReply"></span></div>
+  <div class="holo-help" id="holoHelp">
+    <b>Come si usa</b>
+    <p>☝ L'<b>indice</b> è il puntatore</p>
+    <p>🤏 <b>Pizzica</b> e rilascia = clic · pizzica e muovi = <b>trascina</b></p>
+    <p>🤏🤏 Due mani sullo stesso pannello = <b>ridimensiona</b></p>
+    <p>✋ <b>Palmo aperto</b> fermo = pausa/play musica</p>
+    <p>👋 <b>Scorri</b> di lato col palmo = pannello successivo</p>
+    <p>👍 <b>Pollice in su</b> = conferma · 🗑 in basso a destra = chiudi</p>
+  </div>
+</section>
+
+<!-- ======== SCANSIONE (riconoscimento oggetti) ======== -->
+<section id="scan" class="overlay" hidden>
+  <video id="scanCam" playsinline muted></video>
+  <canvas id="scanCanvas"></canvas>
+  <div class="scan-hud">
+    <div class="scan-reticle"><i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i><div class="scan-line"></div><div class="scan-cross"></div></div>
+    <div class="scan-top"><span class="tag">ANALISI VISIVA</span><span class="tag dim" id="scanMode">RICONOSCIMENTO OGGETTO</span><span class="tag dim" id="scanPct">0%</span></div>
+    <div class="scan-hint" id="scanHint">Mostra l'oggetto al centro dell'inquadratura</div>
+  </div>
+  <div class="scan-result" id="scanResult" hidden>
+    <div class="sr-head"><span class="sr-cat" id="srCat"></span><button class="p-x" id="srClose">✕</button></div>
+    <h2 id="srName"></h2>
+    <div class="sr-conf"><div class="bar"><i id="srConfBar"></i></div><span id="srConf"></span></div>
+    <ul id="srDetails"></ul>
+    <pre id="srText" hidden></pre>
+    <div class="btns"><button class="btn" id="srAgain">↻ Nuova scansione</button><button class="btn" id="srDone">Chiudi</button></div>
+  </div>
+</section>
+
+<!-- ======== BRIEFING ======== -->
+<section id="briefing" class="overlay" hidden>
+  <div class="bf-title"><span>BRIEFING</span><small id="bfDate"></small></div>
+  <div class="bf-items" id="bfItems"></div>
+  <button class="chip ghost bf-x" id="bfClose">✕ Chiudi</button>
+</section>
+
+<div id="alerts"></div>
+<div id="cursors"></div>
+
+<!-- ======== IMPOSTAZIONI ======== -->
+<div id="settings" class="modal" hidden>
+  <div class="modal-box">
+    <header><h2>Impostazioni</h2><span class="hint" id="verTxt"></span><button class="x" data-act="close-settings">✕</button></header>
+    <div class="tabs">
+      <button class="on" data-tab="lic">Licenza</button><button data-tab="voce">Voce</button><button data-tab="ai">Intelligenza</button>
+      <button data-tab="disp">Dispositivi</button><button data-tab="tu">Profilo</button><button data-tab="info">Aiuto</button>
+    </div>
+    <div class="tab on" data-tab="lic">
+      <div class="keybox">
+        <div class="kb-head"><b>Edizione</b><span class="pill" id="licState">FREE</span></div>
+        <p class="hint" id="licOwner"></p>
+        <p>Con <b>A.R.I.A. Pro</b> si sbloccano: voce naturale ElevenLabs, intelligenza artificiale Gemini, riconoscimento degli oggetti,
+          holodesk con le mani e i gesti, memoria, promemoria e sveglie, briefing, risveglio con la webcam, più monitor, avvisi di sistema e personalità.</p>
+        <div class="row"><input id="sLic" placeholder="Incolla qui la licenza ARIA-…" autocomplete="off"><button class="chip" id="licGo">Attiva</button></div>
+        <p class="hint" id="licMsg"></p>
+        <div class="row"><button class="chip ghost" data-shop>Acquista A.R.I.A. Pro</button><button class="chip ghost" id="openGuide">Riapri la guida iniziale</button></div>
+      </div>
+    </div>
+    <div class="tab" data-tab="voce">
+      <p class="pro-note">🔒 La voce naturale ElevenLabs è una funzione Pro. Nella versione Free A.R.I.A. usa la voce del sistema.</p>
+      <div class="keybox">
+        <div class="kb-head"><b>Chiave API ElevenLabs</b><span class="pill" id="elState">—</span></div>
+        <ol class="steps">
+          <li>Apri <button class="link" data-url="https://elevenlabs.io/app/developers/api-keys">elevenlabs.io → Developers → API Keys</button></li>
+          <li>«Create API Key», nome <b>ARIA</b>. Permessi: <b>Text to Speech = Access</b>, <b>Voices = Read</b>, il resto No Access.</li>
+          <li>Copia la chiave (sk_…), incollala qui sotto e premi <b>Salva e verifica</b>.</li>
+        </ol>
+        <div class="row"><input type="password" id="sEl" placeholder="sk_… (lascia vuoto per non cambiarla)" autocomplete="off"><button class="chip" id="verifyEl">Salva e verifica</button></div>
+        <p class="hint" id="elVerify"></p>
+      </div>
+      <label>Voce <select id="sVoice"><option value="">— carica le voci —</option></select></label>
+      <div class="row"><button class="chip ghost" id="loadVoices">Carica le mie voci</button><button class="chip" id="testVoice">▶ Prova la voce</button></div>
+      <label>Modello
+        <select id="sModel">
+          <option value="eleven_flash_v2_5">Flash v2.5 — rapidissima e fluida (consigliata)</option>
+          <option value="eleven_turbo_v2_5">Turbo v2.5 — veloce</option>
+          <option value="eleven_multilingual_v2">Multilingual v2 — più espressiva, più lenta</option>
+        </select></label>
+      <div class="grid2">
+        <label>Stabilità <input type="range" id="sStab" min="0" max="1" step="0.05"></label>
+        <label>Somiglianza <input type="range" id="sSim" min="0" max="1" step="0.05"></label>
+        <label>Stile <input type="range" id="sStyle" min="0" max="1" step="0.05"></label>
+        <label>Velocità <input type="range" id="sSpeed" min="0.7" max="1.2" step="0.05"></label>
+      </div>
+      <label>Volume musica intro <input type="range" id="sMusic" min="0" max="1.5" step="0.05"></label>
+      <p class="hint" id="introState"></p>
+    </div>
+    <div class="tab" data-tab="ai">
+      <p class="pro-note">🔒 L'intelligenza artificiale è una funzione Pro.</p>
+      <div class="keybox">
+        <div class="kb-head"><b>Chiave API Gemini (gratuita)</b><span class="pill" id="gmState">—</span></div>
+        <p class="hint">Serve per le domande libere, il riconoscimento degli oggetti, la lettura dei testi e il briefing.</p>
+        <ol class="steps">
+          <li>Apri <button class="link" data-url="https://aistudio.google.com/app/apikey">aistudio.google.com → Get API key</button> (accedi con Google)</li>
+          <li>«Create API key» e copiala (inizia con AIza…).</li>
+          <li>Incollala qui sotto e premi <b>Salva e verifica</b>.</li>
+        </ol>
+        <div class="row"><input type="password" id="sGm" placeholder="AIza… (lascia vuoto per non cambiarla)" autocomplete="off"><button class="chip" id="verifyGm">Salva e verifica</button></div>
+        <p class="hint" id="gmVerify"></p>
+      </div>
+    </div>
+    <div class="tab" data-tab="disp">
+      <label>Fotocamera <select id="sCam"><option value="">Predefinita di Windows</option></select></label>
+      <video id="camPrev" class="cam-prev" muted playsinline></video>
+      <label>Microfono <select id="sMic"><option value="">Predefinito di Windows</option></select></label>
+      <div class="bar meter"><i id="micMeter"></i></div>
+      <p class="hint" id="devHint">Parla: la barra deve muoversi. Premi Salva per usare i dispositivi scelti.</p>
+      <label>Sensibilità battito di mani <input type="range" id="sClap" min="0.3" max="3" step="0.1"></label>
+      <label>Monitor <select id="sMonitors"><option value="tutti">Tutti i monitor (il secondo rispecchia la plancia)</option><option value="principale">Solo il monitor principale</option></select></label>
+      <p class="hint">Il cambio dei monitor vale dal prossimo avvio di A.R.I.A..</p>
+    </div>
+    <div class="tab" data-tab="tu">
+      <label>Personalità di A.R.I.A.
+        <select id="sPers">
+          <option value="film">Come nei film — elegante, con ironia garbata</option>
+          <option value="maggiordomo">Maggiordomo — formalissima e deferente</option>
+          <option value="ironico">Ironica — battute pronte e sarcasmo affettuoso</option>
+          <option value="essenziale">Essenziale — risposte brevissime</option>
+        </select></label>
+      <div class="grid2">
+        <label>Il tuo nome <input id="sName"></label>
+        <label>Come ti chiama A.R.I.A. <input id="sTitle" placeholder="signore"></label>
+      </div>
+      <label>Città per il meteo <input id="sCity"></label>
+      <label class="check"><input type="checkbox" id="sPresence"> Si sveglia da sola quando ti siedi davanti alla webcam (e va in standby se ti allontani a lungo)</label>
+      <label class="check"><input type="checkbox" id="sBrief"> Briefing automatico al primo risveglio della giornata</label>
+      <label class="check"><input type="checkbox" id="sAlerts"> Avvisi di sistema (CPU, RAM, disco, batteria, programmi bloccati)</label>
+    </div>
+    <div class="tab" data-tab="info">
+      <p><b>Voce</b>: «Aria, attiva holodesk» · «cos'è questo?» · «leggimi questo» · «traduci questo» · «cosa vedi?» · «attiva lo scanner» · «ricordami tra 10 minuti di…» · «ricordami domani alle 9 che…» · «timer di 5 minuti» · «svegliami alle 7» · «quali promemoria ho» · «ricordati che…» · «cosa sai di me» · «briefing» · «che tempo fa domani» · «notizie» · «parliamo» (conversazione continua) · «apri Spotify» · «chiudi Chrome» · «volume al 30» · «screenshot» · «blocca il PC» · «spegni il computer» · «dormi».</p>
+      <p><b>Mani</b>: indice = puntatore · pizzico = clic · pizzica e muovi = trascina · due mani = ridimensiona · palmo aperto = pausa/play · scorri di lato = pannello successivo · pollice in su = conferma · modalità mouse: la mano comanda il mouse di Windows, pugno 1 s per uscire.</p>
+      <p><b>Tastiera</b>: H holodesk · S scansiona · B briefing · D plancia · M mouse · Spazio parla · Esc indietro.</p>
+    </div>
+    <footer><span class="hint" id="saveState"></span><button class="chip" id="saveSettings">Salva</button></footer>
+  </div>
+</div>
+
+<!-- ======== SCELTA DISPOSITIVI PRIMA DELL'HOLODESK ======== -->
+<div id="devPick" class="modal" hidden>
+  <div class="modal-box">
+    <header><h2>Holodesk</h2><button class="x" id="dpCancelX">✕</button></header>
+    <div class="tab on">
+      <label>Fotocamera <select id="dpCam"><option value="">Predefinita di Windows</option></select></label>
+      <video id="dpPrev" class="cam-prev" muted playsinline></video>
+      <label>Microfono <select id="dpMic"><option value="">Predefinito di Windows</option></select></label>
+      <div class="bar meter"><i id="dpMeter"></i></div>
+      <p class="hint" id="dpHint">Parla: la barra deve muoversi. Invio, 👍 o «avvia» per partire.</p>
+    </div>
+    <footer><button class="chip ghost" id="dpCancel">Annulla</button><button class="chip" id="dpGo">◈ Avvia holodesk</button></footer>
+  </div>
+</div>
+
+<!-- ======== GUIDA DEL PRIMO AVVIO ======== -->
+<div id="guide" class="overlay" hidden>
+  <div class="gd-box">
+    <div class="gd-steps" id="gdSteps"></div>
+    <div class="gd-body" id="gdBody"></div>
+    <footer><button class="chip ghost" id="gdBack">← Indietro</button><span class="hint" id="gdHint"></span><button class="chip ghost" id="gdSkip">Salta</button><button class="chip" id="gdNext">Avanti →</button></footer>
+  </div>
+</div>
+
+<!-- ======== FUNZIONE PRO ======== -->
+<div id="upsell" class="modal" hidden>
+  <div class="modal-box up-box">
+    <header><h2>A.R.I.A. PRO</h2><button class="x" id="upX">✕</button></header>
+    <div class="tab on">
+      <p class="up-what" id="upWhat"></p>
+      <ul class="up-list">
+        <li>🎙 Voce naturale ElevenLabs</li><li>🧠 Intelligenza artificiale (Gemini)</li><li>◎ Riconoscimento oggetti, lettura e traduzione</li>
+        <li>✋ Holodesk con le mani, gesti e modalità mouse</li><li>🔔 Promemoria, sveglie e memoria</li><li>▤ Briefing quotidiano</li>
+        <li>👁 Risveglio quando ti siedi</li><li>🖥 Più monitor · ⚠ avvisi di sistema · personalità</li>
+      </ul>
+    </div>
+    <footer><button class="chip ghost" id="upLic">Ho una licenza</button><button class="chip" data-shop>Scopri A.R.I.A. Pro</button></footer>
+  </div>
+</div>
+
+<div id="toast"></div>
+<script src="/fx.js"></script>
+<script src="/vision.js"></script>
+<script src="/hands.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>
